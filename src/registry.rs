@@ -56,6 +56,7 @@ pub(crate) const CODEX_MODELS: &[&str] = &[
     "gpt-6.1-terra",
     "gpt-6.2-astra",
     "gpt-6.2-sol",
+    "gpt-6.3-astra",
 ];
 
 pub(crate) const KIMI_MODELS: &[&str] = &["kimi-for-coding", "kimi-k2.6", "kimi-k3", "k2.6", "k3"];
@@ -469,6 +470,9 @@ mod tests {
             "gpt-6.2-sol",
             "gpt-6.2-sol-fast",
             "gpt-6.2-sol[1m]",
+            "gpt-6.3-astra",
+            "gpt-6.3-astra-fast",
+            "gpt-6.3-astra[1m]",
         ] {
             assert_eq!(
                 registry.provider_for_model(model, None).unwrap().name(),

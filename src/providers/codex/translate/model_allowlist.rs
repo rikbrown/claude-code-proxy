@@ -19,6 +19,7 @@ pub const ALLOWED_MODELS: &[&str] = &[
     "gpt-6.1-terra",
     "gpt-6.2-astra",
     "gpt-6.2-sol",
+    "gpt-6.3-astra",
 ];
 
 pub const MODEL_ALIASES: &[(&str, &str)] = &[
@@ -173,6 +174,7 @@ pub fn uses_responses_lite(model: &str) -> bool {
             | "gpt-6.1-terra"
             | "gpt-6.2-astra"
             | "gpt-6.2-sol"
+            | "gpt-6.3-astra"
     )
 }
 
@@ -190,7 +192,7 @@ fn lite_lane(model: &str, full_lane: bool) -> bool {
 
 /// Models that stay on the Responses Lite lane when `fullLane` is set.
 fn lite_only(model: &str) -> bool {
-    matches!(model, "gpt-6.2-astra" | "gpt-6.2-sol")
+    matches!(model, "gpt-6.2-astra" | "gpt-6.2-sol" | "gpt-6.3-astra")
 }
 
 /// Hosted web_search runs on the full Responses lane; luna is upgraded to
@@ -248,7 +250,7 @@ mod tests {
             assert!(lite_lane(model, false), "{model} defaults to the lite lane");
             assert!(!lite_lane(model, true), "{model} must leave the lite lane");
         }
-        for model in ["gpt-6.2-astra", "gpt-6.2-sol"] {
+        for model in ["gpt-6.2-astra", "gpt-6.2-sol", "gpt-6.3-astra"] {
             assert!(lite_lane(model, false), "{model} defaults to the lite lane");
             assert!(lite_lane(model, true), "{model} stays on the lite lane");
         }
@@ -298,6 +300,7 @@ mod tests {
             "gpt-6.1-terra",
             "gpt-6.2-astra",
             "gpt-6.2-sol",
+            "gpt-6.3-astra",
         ] {
             let r = resolve_model_request(&format!("{model}-fast"));
             assert_eq!(r.model, model);
@@ -313,6 +316,7 @@ mod tests {
         assert!(uses_responses_lite("gpt-6.1-terra"));
         assert!(uses_responses_lite("gpt-6.2-astra"));
         assert!(uses_responses_lite("gpt-6.2-sol"));
+        assert!(uses_responses_lite("gpt-6.3-astra"));
     }
 
     #[test]
@@ -478,6 +482,7 @@ mod tests {
         assert!(assert_allowed_model("gpt-6.1-terra").is_ok());
         assert!(assert_allowed_model("gpt-6.2-astra").is_ok());
         assert!(assert_allowed_model("gpt-6.2-sol").is_ok());
+        assert!(assert_allowed_model("gpt-6.3-astra").is_ok());
     }
 
     #[test]
